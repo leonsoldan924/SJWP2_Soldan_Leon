@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+       
+    </style>
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <input type="text" id="unos">
+        <button id="gumb">Dodaj</button>
+        <ul id="lista"></ul>
+    </div>
+    
+    <script>
+        const unos = document.getElementById('unos');
+        const gumb = document.getElementById('gumb');
+        const lista = document.getElementById('lista');
+
+        const niz = [];
+        gumb.addEventListener('click', function() {
+            niz.push(unos.value);
+            lista.innerHTML += `<li>${unos.value}</li>`;
+            unos.value = '';
+        });
+
+    </script>
+</body>
+</html>

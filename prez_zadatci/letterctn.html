@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="unos" placeholder="Upiši nešto..." />
+    
+    <p id="pritisnutaTipka"></p>
+
+    <script>
+      const unos = document.getElementById("unos");
+      
+      const pritisnutaTipka = document.getElementById("pritisnutaTipka");
+      let n = 0;
+      document.addEventListener("keydown", function (event) {
+        if (document.activeElement !== unos) {
+          return;
+        }
+        
+        else if(event.key === "Backspace") {
+            if(n<1){
+                n=0;
+            }
+            else{
+              n--;  
+            }
+            
+        }
+
+        else {
+            n++;
+        }
+        pritisnutaTipka.textContent = "Broj slova: " + n;
+      });
+    </script>
+</body>
+</html>
