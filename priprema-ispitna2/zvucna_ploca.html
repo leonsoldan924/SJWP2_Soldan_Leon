@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zvucna ploca</title>
+    <link rel="stylesheet" href="./zvucna.css" />
+  </head>
+  <body>
+    <div class="set">
+      <button class="w drum">w</button>
+      <button class="a drum">a</button>
+      <button class="s drum">s</button>
+      <button class="d drum">d</button>
+    </div>
+    <p id="tipka">Pritisnuta tipka:</p>
+
+    <script>
+      const tipka = document.getElementById("tipka");
+
+      for (let i = 0; i < document.querySelectorAll(".drum").length; i++) {
+        document
+          .querySelectorAll(".drum")
+          [i].addEventListener("click", function () {
+            let buttoninnerHTML = this.innerHTML;
+            makesound(buttoninnerHTML);
+            buttonanimation(buttoninnerHTML);
+          });
+      }
+
+      //keyboard
+      document.addEventListener("keydown", function (event) {
+        /* console.log("event"); */
+        makesound(event.key);
+        buttonanimation(event.key);
+        tipka.innerHTML = `Pritisnuta tipka: ${event.key}`;
+      });
+
+      function makesound(key) {
+        switch (key) {
+          case "w":
+            let tom1 = new Audio("../bubnjevi/sounds/tom-1.mp3");
+            tom1.play();
+            break;
+
+          case "a":
+            let tom2 = new Audio("../bubnjevi/sounds/tom-2.mp");
+            tom2.play();
+            break;
+
+          case "s":
+            let tom3 = new Audio("../bubnjevi/sounds/tom-3.mp");
+            tom3.play();
+            break;
+
+          case "d":
+            let tom4 = new Audio("../bubnjevi/sounds/tom-4.mp");
+            tom4.play();
+            break;
+
+          default:
+            tipka.innerHTML = `Pritisnuta tipka: ${event.key}`;
+            alert("Za tu tipku nema zvuka!");
+            break;
+        }
+      }
+
+      //animacija
+      function buttonanimation(currentkey) {
+        let activebtn = document.querySelector("." + currentkey);
+        activebtn.classList.add("pressed");
+        setTimeout(function () {
+          activebtn.classList.remove("pressed");
+        }, 100);
+      }
+    </script>
+  </body>
+</html>

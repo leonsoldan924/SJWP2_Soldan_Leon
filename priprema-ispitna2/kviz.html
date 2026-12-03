@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kviz</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        text-align: center;
+      }
+      .odgovor-btn {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .odgovor-btn:disabled {
+        cursor: not-allowed;
+      }
+      #tajmer {
+        font-weight: bold;
+        color: #d9534f;
+        margin-bottom: 15px;
+      }
+      #povratna-info {
+        font-weight: bold;
+        margin-top: 15px;
+        min-height: 24px;
+      }
+      .skriveno {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>JavaScript Kviz</h1>
+
+    <div id="kviz-kontejner">
+      <p id="tajmer">Preostalo vrijeme: 10 s</p>
+      <h2 id="tekst-pitanja"></h2>
+      <div id="gumbi-odgovora"></div>
+      <p id="povratna-info"></p>
+    </div>
+
+    <div id="kraj-kontejner" class="skriveno">
+      <h2>Kviz je završen!</h2>
+      <p id="rezultat"></p>
+      <button id="nova-igra-btn">Nova igra</button>
+    </div>
+
+    <script>
+      const pitanja = [
+        {
+          pitanje:
+            "Koji se događaj koristi za detekciju pritiska tipke na tipkovnici?",
+          odgovori: ["keydown", "click", "mouseover"],
+          tocan: 0,
+        },
+        {
+          pitanje: "Koja metoda služi za odgođeno izvršavanje funkcije?",
+          odgovori: ["setInterval()", "setTimeout()", "addEventListener()"],
+          tocan: 1,
+        },
+        {
+          pitanje: "Kako ispravno dohvaćamo HTML element prema njegovom ID-u?",
+          odgovori: [
+            "document.querySelectorAll()",
+            "document.getElementByClass()",
+            "document.getElementById()",
+          ],
+          tocan: 2,
+        },
+        {
+          pitanje: "Što vraća funkcija Date.now()?",
+          odgovori: [
+            "Trenutni datum kao tekst",
+            "Broj milisekundi od 1. siječnja 1970.",
+            "Trenutni sat i minutu",
+          ],
+          tocan: 1,
+        },
+        {
+          pitanje:
+            "Koja je preporučena metoda za povezivanje događaja u JavaScriptu?",
+          odgovori: [
+            "onclick atribut u HTML-u",
+            "addEventListener()",
+            "attachEvent()",
+          ],
+          tocan: 1,
+        },
+      ];
+
+      let trenutnoPitanjeIndex = 0;
+      let brojTocnih = 0;
+      let preostaloVrijeme = 10;
+      let intervalTajmera = null;
+      let timeoutSljedeceg = null;
+
+      const kvizKontejner = document.getElementById("kviz-kontejner");
+      const krajKontejner = document.getElementById("kraj-kontejner");
+      const tajmerEl = document.getElementById("tajmer");
+      const tekstPitanjaEl = document.getElementById("tekst-pitanja");
+      const gumbiOdgovoraEl = document.getElementById("gumbi-odgovora");
+      const povratnaInfoEl = document.getElementById("povratna-info");
+      const rezultatEl = document.getElementById("rezultat");
+      const novaIgraBtn = document.getElementById("nova-igra-btn");
+
+      function pokreniKviz() {
+        trenutnoPitanjeIndex = 0;
+        brojTocnih = 0;
+        krajKontejner.classList.add("skriveno");
+        kvizKontejner.classList.remove("skriveno");
+        prikaziPitanje();
+      }
+
+      function prikaziPitanje() {
+        ocistiTajmere();
+        povratnaInfoEl.textContent = "";
+        gumbiOdgovoraEl.innerHTML = "";
+
+        const trenutno = pitanja[trenutnoPitanjeIndex];
+        tekstPitanjaEl.textContent = `${trenutnoPitanjeIndex + 1}. ${trenutno.pitanje}`;
+
+        trenutno.odgovori.forEach((odgovor, index) => {
+          const gumb = document.createElement("button");
+          gumb.textContent = odgovor;
+          gumb.classList.add("odgovor-btn");
+
+          gumb.addEventListener("click", () => obradiOdgovor(index));
+
+          gumbiOdgovoraEl.appendChild(gumb);
+        });
+
+        pokreniOdbrojavanje();
+      }
+
+      function pokreniOdbrojavanje() {
+        preostaloVrijeme = 10;
+        tajmerEl.textContent = `Preostalo vrijeme: ${preostaloVrijeme} s`;
+
+        intervalTajmera = setInterval(() => {
+          preostaloVrijeme--;
+          tajmerEl.textContent = `Preostalo vrijeme: ${preostaloVrijeme} s`;
+
+          if (preostaloVrijeme <= 0) {
+            istekloVrijeme();
+          }
+        }, 1000);
+      }
+
+      function obradiOdgovor(odabraniIndex) {
+        ocistiTajmere();
+        onemoguciGumbe();
+
+        const tocanIndex = pitanja[trenutnoPitanjeIndex].tocan;
+
+        if (odabraniIndex === tocanIndex) {
+          brojTocnih++;
+          povratnaInfoEl.textContent = "Točan odgovor!";
+          povratnaInfoEl.style.color = "green";
+        } else {
+          povratnaInfoEl.textContent = "Netočan odgovor!";
+          povratnaInfoEl.style.color = "red";
+        }
+
+        zakaziSljedecePitanje();
+      }
+
+      function istekloVrijeme() {
+        ocistiTajmere();
+        onemoguciGumbe();
+        povratnaInfoEl.textContent =
+          "Vrijeme je isteklo! Odgovor se računa kao netočan.";
+        povratnaInfoEl.style.color = "red";
+
+        zakaziSljedecePitanje();
+      }
+
+      function zakaziSljedecePitanje() {
+        timeoutSljedeceg = setTimeout(() => {
+          trenutnoPitanjeIndex++;
+          if (trenutnoPitanjeIndex < pitanja.length) {
+            prikaziPitanje();
+          } else {
+            prikaziKraj();
+          }
+        }, 2000);
+      }
+
+      function prikaziKraj() {
+        ocistiTajmere();
+        kvizKontejner.classList.add("skriveno");
+        krajKontejner.classList.remove("skriveno");
+        rezultatEl.textContent = `Broj točnih odgovora: ${brojTocnih} od ${pitanja.length}`;
+      }
+
+      function onemoguciGumbe() {
+        const sviGumbi = gumbiOdgovoraEl.querySelectorAll("button");
+        sviGumbi.forEach((gumb) => (gumb.disabled = true));
+      }
+
+      function ocistiTajmere() {
+        clearInterval(intervalTajmera);
+        clearTimeout(timeoutSljedeceg);
+      }
+
+      novaIgraBtn.addEventListener("click", pokreniKviz);
+      pokreniKviz();
+    </script>
+  </body>
+</html>
