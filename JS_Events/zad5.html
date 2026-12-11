@@ -3,7 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Objekt semafor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        p {
+            font-size: 18px;
+            margin: 12px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        #poruka {
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        button {
+            padding: 10px 16px;
+            margin: 6px 4px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            transition: opacity 0.2s ease;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        #boja {
+            background-color: #007bff;
+        }
+
+        #ukljuci {
+            background-color: #28a745;
+        }
+
+        #iskljuci {
+            background-color: #dc3545;
+        }
+
+        #prikazi {
+            background-color: #6c757d;
+        }
+</style>
 </head>
 <body>
     <p id="poruka">Boja semafora: crvena</p>
