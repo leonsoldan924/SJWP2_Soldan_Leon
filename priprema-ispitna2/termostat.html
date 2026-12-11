@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Termostat</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 450px;
+        margin: 50px auto;
+        padding: 20px;
+        text-align: center;
+      }
+      .ekran {
+        border: 2px solid #333;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        background-color: #f9f9f9;
+      }
+      .kontrole button {
+        padding: 10px 15px;
+        margin: 5px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      #grijanje-status {
+        font-weight: bold;
+        color: #d9534f;
+        min-height: 22px;
+      }
+      #poruka-upozorenja {
+        color: #b36b00;
+        font-style: italic;
+        min-height: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Digitalni termostat</h1>
+
+    <div class="ekran">
+      <p id="prikaz-stanja"></p>
+      <p id="grijanje-status"></p>
+      <p id="poruka-upozorenja"></p>
+    </div>
+
+    <div class="kontrole">
+      <button id="btn-ukljuci">Uključi</button>
+      <button id="btn-iskljuci">Isključi</button>
+      <button id="btn-povecaj">+ 1 °C</button>
+      <button id="btn-smanji">- 1 °C</button>
+    </div>
+
+    <script>
+      const prikazStanjaEl = document.getElementById("prikaz-stanja");
+      const grijanjeStatusEl = document.getElementById("grijanje-status");
+      const porukaUpozorenjaEl = document.getElementById("poruka-upozorenja");
+
+      const btnUkljuci = document.getElementById("btn-ukljuci");
+      const btnIskljuci = document.getElementById("btn-iskljuci");
+      const btnPovecaj = document.getElementById("btn-povecaj");
+      const btnSmanji = document.getElementById("btn-smanji");
+
+      const Termostat = {
+        temperatura: 20,
+        zadanaTemperatura: 22,
+        ukljucen: false,
+
+        ukljuci() {
+          this.ukljucen = true;
+          porukaUpozorenjaEl.textContent = "";
+          azurirajPrikaz();
+        },
+
+        iskljuci() {
+          this.ukljucen = false;
+          porukaUpozorenjaEl.textContent = "";
+          azurirajPrikaz();
+        },
+
+        povecaj() {
+          if (!this.ukljucen) {
+            porukaUpozorenjaEl.textContent =
+              "Termostat je isključen! Uključite ga za promjenu temperature.";
+            return;
+          }
+          this.zadanaTemperatura++;
+          porukaUpozorenjaEl.textContent = "";
+          azurirajPrikaz();
+        },
+
+        smanji() {
+          if (!this.ukljucen) {
+            porukaUpozorenjaEl.textContent =
+              "Termostat je isključen! Uključite ga za promjenu temperature.";
+            return;
+          }
+          this.zadanaTemperatura--;
+          porukaUpozorenjaEl.textContent = "";
+          azurirajPrikaz();
+        },
+
+        prikaziStanje: function () {
+          let statusTekst = "";
+          if (this.ukljucen) {
+            statusTekst = "UKLJUČEN";
+          } else {
+            statusTekst = "ISKLJUČEN";
+          }
+          return `Status: ${statusTekst} | Trenutačna temp.: ${this.temperatura} °C | Zadana temp.: ${this.zadanaTemperatura} °C`;
+        },
+      };
+
+      function azurirajPrikaz() {
+        prikazStanjaEl.textContent = Termostat.prikaziStanje();
+
+        if (
+          Termostat.ukljucen &&
+          Termostat.zadanaTemperatura > Termostat.temperatura
+        ) {
+          grijanjeStatusEl.textContent = "Grijanje uključeno";
+        } else {
+          grijanjeStatusEl.textContent = "";
+        }
+      }
+
+      btnUkljuci.addEventListener("click", function () {
+        Termostat.ukljuci();
+      });
+
+      btnIskljuci.addEventListener("click", function () {
+        Termostat.iskljuci();
+      });
+
+      btnPovecaj.addEventListener("click", function () {
+        Termostat.povecaj();
+      });
+
+      btnSmanji.addEventListener("click", function () {
+        Termostat.smanji();
+      });
+
+      azurirajPrikaz();
+    </script>
+  </body>
+</html>

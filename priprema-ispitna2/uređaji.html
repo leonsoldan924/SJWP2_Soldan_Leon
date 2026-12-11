@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evidencija uređaja</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 650px;
+        margin: 40px auto;
+        padding: 20px;
+      }
+      .kontrole {
+        margin-bottom: 20px;
+      }
+      .kontrole button {
+        padding: 10px 15px;
+        margin-right: 10px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .uredaj-kartica {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 15px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #f9f9f9;
+      }
+      .uredaj-kartica button {
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Evidencija uređaja</h1>
+
+    <div class="kontrole">
+      <button id="btn-svi">Prikaži sve</button>
+      <button id="btn-neispravni">Prikaži samo neispravne</button>
+    </div>
+
+    <div id="popis-uredaja"></div>
+
+    <script>
+      function Uredaj(naziv, proizvodac, godinaProizvodnje, ispravan) {
+        this.naziv = naziv;
+        this.proizvodac = proizvodac;
+        this.godinaProizvodnje = godinaProizvodnje;
+        this.ispravan = ispravan;
+
+        this.prikaziPodatke = function () {
+          let statusTekst = "";
+          if (this.ispravan) {
+            statusTekst = "Ispravan";
+          } else {
+            statusTekst = "Neispravan";
+          }
+          return `${this.naziv} (${this.proizvodac}, ${this.godinaProizvodnje}.) – Status: ${statusTekst}`;
+        };
+
+        this.promijeniStanje = function () {
+          this.ispravan = !this.ispravan;
+        };
+      }
+
+      const uredaji = [
+        new Uredaj("Laptop ThinkPad", "Lenovo", 2022, true),
+        new Uredaj("Laserski pisač", "HP", 2019, false),
+        new Uredaj('Monitor 27"', "Dell", 2023, true),
+        new Uredaj("Projektor", "Epson", 2018, false),
+      ];
+
+      let prikaziSamoNeispravne = false;
+
+      const popisUredajaEl = document.getElementById("popis-uredaja");
+      const btnSvi = document.getElementById("btn-svi");
+      const btnNeispravni = document.getElementById("btn-neispravni");
+
+      function osvjeziPrikaz() {
+        popisUredajaEl.innerHTML = "";
+
+        for (let i = 0; i < uredaji.length; i++) {
+          const trenutniUredaj = uredaji[i];
+
+          if (prikaziSamoNeispravne && trenutniUredaj.ispravan) {
+            continue;
+          }
+
+          const kartica = document.createElement("div");
+          kartica.classList.add("uredaj-kartica");
+
+          const tekstPodataka = document.createElement("span");
+          tekstPodataka.textContent = trenutniUredaj.prikaziPodatke();
+
+          const gumbPromijeni = document.createElement("button");
+          gumbPromijeni.textContent = "Promijeni stanje";
+
+          gumbPromijeni.addEventListener("click", function () {
+            trenutniUredaj.promijeniStanje();
+            osvjeziPrikaz();
+          });
+
+          kartica.appendChild(tekstPodataka);
+          kartica.appendChild(gumbPromijeni);
+          popisUredajaEl.appendChild(kartica);
+        }
+      }
+
+      btnNeispravni.addEventListener("click", function () {
+        prikaziSamoNeispravne = true;
+        osvjeziPrikaz();
+      });
+
+      btnSvi.addEventListener("click", function () {
+        prikaziSamoNeispravne = false;
+        osvjeziPrikaz();
+      });
+
+      osvjeziPrikaz();
+    </script>
+  </body>
+</html>
