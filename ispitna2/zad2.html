@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Promjena izgleda</h1>
+    <p id="tekst">Ovaj tekst mijenja boje.</p>
+    <button id="btn1">Plava</button>
+    <button id="btn2">Zelena</button>
+    <button id="btn3">Crvena</button>
+
+    <script>
+      const odl = document.getElementById("tekst");
+      const crv = document.getElementById("btn3");
+      const pl = document.getElementById("btn1");
+      const zl = document.getElementById("btn2");
+
+      pl.addEventListener("click", function () {
+        odl.style.color = "blue";
+      });
+      zl.addEventListener("click", function () {
+        odl.style.color = "green";
+      });
+      crv.addEventListener("click", function () {
+        odl.style.color = "red";
+      });
+    </script>
+  </body>
+</html>

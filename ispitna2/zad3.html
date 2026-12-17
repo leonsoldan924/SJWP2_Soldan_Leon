@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Automobil</h1>
+    <p id="mark"></p>
+    <p id="mod"></p>
+    <p id="god"></p>
+    <p id="brz"></p>
+    <button id="ubr">Ubrzaj</button>
+    <button id="usp">Uspori</button>
+    <script>
+      const mar = document.getElementById("mark");
+      const mod = document.getElementById("mod");
+      const god = document.getElementById("god");
+      const brz = document.getElementById("brz");
+      const ubrz = document.getElementById("ubr");
+      const usp = document.getElementById("usp");
+
+      const automobil = {
+        marka: "Audi",
+        model: "R8",
+        godina: 2018,
+        brzina: 100,
+
+        prikaziPodatke() {
+          mar.textContent = "Marka: " + automobil.marka;
+          mod.textContent = "Model: " + automobil.model;
+          god.textContent = "Godište: " + automobil.godina;
+          brz.textContent = "Brzina: " + automobil.brzina + "km/h";
+        },
+
+        ubrzaj() {
+          this.brzina += 10;
+        },
+
+        uspori() {
+          this.brzina -= 10;
+        },
+      };
+      automobil.prikaziPodatke();
+
+      ubrz.addEventListener("click", function () {
+        if (automobil.brzina < 320) {
+          automobil.ubrzaj();
+          automobil.prikaziPodatke();
+        } else {
+        }
+      });
+      usp.addEventListener("click", function () {
+        if (automobil.brzina > 0) {
+          automobil.uspori();
+          automobil.prikaziPodatke();
+        } else {
+        }
+      });
+    </script>
+  </body>
+</html>

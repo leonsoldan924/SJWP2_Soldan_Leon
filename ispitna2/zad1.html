@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Dobrodošli</h1>
+    <input type="text" id="unos" placeholder="Upiši ime..." />
+    <button id="btn">Klikni</button>
+    <p id="poruka"></p>
+
+    <script>
+      const inp = document.getElementById("unos");
+      const odl = document.getElementById("poruka");
+      const bt = document.getElementById("btn");
+
+      bt.addEventListener("click", function () {
+        if (inp.value === "" || inp.value === " ") {
+          odl.textContent = "Unesite ime.";
+        } else {
+          odl.textContent = "Pozdrav " + inp.value + "!Dobrodošli na stranicu!";
+        }
+      });
+    </script>
+  </body>
+</html>

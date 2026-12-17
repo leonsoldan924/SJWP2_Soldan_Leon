@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #crv {
+        background-color: gray;
+        border: solid 1px black;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+      }
+      #zut {
+        background-color: gray;
+        border: solid 1px black;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+      }
+      #zel {
+        background-color: gray;
+        border: solid 1px black;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Semafor</h1>
+    <div id="crv"></div>
+    <div id="zut"></div>
+    <div id="zel"></div>
+
+    <button id="ukljuci">Pokreni</button>
+    <button id="iskljuci">Iskljuci</button>
+
+    <script>
+      const crv = document.getElementById("crv");
+      const zut = document.getElementById("zut");
+      const zel = document.getElementById("zel");
+
+      const ukljuc = document.getElementById("ukljuci");
+      const iskljuc = document.getElementById("iskljuci");
+
+      const semafor = {
+        trenutnaBoja: "crvena",
+
+        ukljuci() {
+          const timerID = setTimeout(() => {
+            (semafor.promijeniSvjetlo(), 2000);
+          });
+        },
+
+        promijeniSvjetlo() {
+          if (
+            (crv.style.backgroundColor === "gray" &&
+              zut.style.backgroundColor === "gray" &&
+              zel.style.backgroundColor === "gray") ||
+            zut.style.backgroundColor === "yellow"
+          ) {
+            crv.style.backgroundColor = "red";
+          } else if (crv.style.backgroundColor === "red") {
+            crv.style.backgroundColor = "red";
+            zut.style.backgroundColor = "yellow";
+          } else if (
+            crv.style.backgroundColor === "red" &&
+            zut.style.backgroundColor === "yellow"
+          ) {
+            crv.style.backgroundColor = "gray";
+            zut.style.backgroundColor = "gray";
+            zel.style.backgroundColor = "green";
+          }
+        },
+        iskljuci(timerID) {
+          crv.style.backgroundColor = "gray";
+          zut.style.backgroundColor = "gray";
+          zel.style.backgroundColor = "gray";
+        },
+      };
+      ukljuc.addEventListener("click", function () {
+        semafor.ukljuci();
+      });
+      iskljuc.addEventListener("click", function () {
+        semafor.iskljuci();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #povrsina {
+        width: 300px;
+        height: 150px;
+        background-color: lightgray;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 15px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Test reakcije</h1>
+    <button id="btnPokreni">Započni test</button>
+
+    <div id="povrsina">Klikni Pokreni</div>
+    <p id="rezultat"></p>
+
+    <script>
+      const btnPokreni = document.getElementById("btnPokreni");
+
+      const povrsina = document.getElementById("povrsina");
+      const rezultat = document.getElementById("rezultat");
+
+      let cekaSePromjena = false;
+      let spremnoZaKlik = false;
+
+      let timerId = null;
+
+      const testReakcije = {
+        vrijemePocetka: 0,
+        vrijemeReakcije: 0,
+        pokrenut: false,
+
+        pokreniTest() {
+          if (cekaSePromjena || spremnoZaKlik) {
+            return;
+          }
+
+          cekaSePromjena = true;
+          spremnoZaKlik = false;
+          povrsina.style.backgroundColor = "red";
+          povrsina.textContent = "Čekaj zelenu boju...";
+          rezultat.textContent = "";
+
+          const nasumicnoVrijeme = Math.floor(Math.random() * 4000) + 1000;
+
+          timerId = setTimeout(function () {
+            cekaSePromjena = false;
+            spremnoZaKlik = true;
+            povrsina.style.backgroundColor = "lightgreen";
+            povrsina.textContent = "KLIKNI SAD!";
+            vrijemePocetka = Date.now();
+          }, nasumicnoVrijeme);
+        },
+        izmjeriReakciju() {
+          if (cekaSePromjena) {
+            clearTimeout(timerId);
+            cekaSePromjena = false;
+            povrsina.style.backgroundColor = "orange";
+            povrsina.textContent = "Prerano!";
+            rezultat.textContent = "Kliknuo si prije promjene boje.";
+          } else if (spremnoZaKlik) {
+            const vrijemeReakcije = Date.now() - vrijemePocetka;
+            spremnoZaKlik = false;
+            povrsina.style.backgroundColor = "lightblue";
+            povrsina.textContent = "Gotovo!";
+            rezultat.textContent =
+              "Vrijeme reakcije: " + vrijemeReakcije + " ms";
+          }
+        },
+      };
+
+      povrsina.addEventListener("click", function () {
+        testReakcije.izmjeriReakciju();
+      });
+
+      btnPokreni.addEventListener("click", function () {
+        testReakcije.pokreniTest();
+      });
+    </script>
+  </body>
+</html>
