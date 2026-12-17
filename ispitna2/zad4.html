@@ -1,90 +1,122 @@
 <!doctype html>
-<html lang="en">
+<html lang="hr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Digitalni semafor</title>
     <style>
-      #crv {
-        background-color: gray;
-        border: solid 1px black;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 50px;
       }
-      #zut {
-        background-color: gray;
-        border: solid 1px black;
-        width: 50px;
-        height: 50px;
+
+      .svjetlo {
+        width: 80px;
+        height: 80px;
         border-radius: 50%;
+        background-color: #444;
+        transition:
+          background-color 0.3s,
+          box-shadow 0.3s;
       }
-      #zel {
-        background-color: gray;
-        border: solid 1px black;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
+
+      .crveno-aktivno {
+        background-color: #ff2a2a;
+      }
+
+      .zuto-aktivno {
+        background-color: #ffcc00;
+      }
+
+      .zeleno-aktivno {
+        background-color: #2ecc71;
+      }
+
+      .kontrole button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 0 5px;
       }
     </style>
   </head>
   <body>
-    <h1>Semafor</h1>
-    <div id="crv"></div>
-    <div id="zut"></div>
-    <div id="zel"></div>
+    <div class="semafor-kutija">
+      <div id="crveno" class="svjetlo"></div>
+      <div id="zuto" class="svjetlo"></div>
+      <div id="zeleno" class="svjetlo"></div>
+    </div>
 
-    <button id="ukljuci">Pokreni</button>
-    <button id="iskljuci">Iskljuci</button>
+    <div class="kontrole">
+      <button id="btnPokreni">Pokreni</button>
+      <button id="btnZaustavi">Zaustavi</button>
+    </div>
 
     <script>
-      const crv = document.getElementById("crv");
-      const zut = document.getElementById("zut");
-      const zel = document.getElementById("zel");
-
-      const ukljuc = document.getElementById("ukljuci");
-      const iskljuc = document.getElementById("iskljuci");
+      const crvenoEl = document.getElementById("crveno");
+      const zutoEl = document.getElementById("zuto");
+      const zelenoEl = document.getElementById("zeleno");
 
       const semafor = {
-        trenutnaBoja: "crvena",
+        trenutnoSvjetlo: "ugaseno",
 
-        ukljuci() {
-          const timerID = setTimeout(() => {
-            (semafor.promijeniSvjetlo(), 2000);
-          });
+        promijeniSvjetlo: function () {
+          if (
+            this.trenutnoSvjetlo === "ugaseno" ||
+            this.trenutnoSvjetlo === "zuto"
+          ) {
+            this.trenutnoSvjetlo = "crveno";
+          } else if (this.trenutnoSvjetlo === "crveno") {
+            this.trenutnoSvjetlo = "crveno + zuto";
+          } else if (this.trenutnoSvjetlo === "crveno + zuto") {
+            this.trenutnoSvjetlo = "zeleno";
+          } else if (this.trenutnoSvjetlo === "zeleno") {
+            this.trenutnoSvjetlo = "zuto";
+          }
+
+          this.azurirajPrikaz();
         },
 
-        promijeniSvjetlo() {
-          if (
-            (crv.style.backgroundColor === "gray" &&
-              zut.style.backgroundColor === "gray" &&
-              zel.style.backgroundColor === "gray") ||
-            zut.style.backgroundColor === "yellow"
-          ) {
-            crv.style.backgroundColor = "red";
-          } else if (crv.style.backgroundColor === "red") {
-            crv.style.backgroundColor = "red";
-            zut.style.backgroundColor = "yellow";
-          } else if (
-            crv.style.backgroundColor === "red" &&
-            zut.style.backgroundColor === "yellow"
-          ) {
-            crv.style.backgroundColor = "gray";
-            zut.style.backgroundColor = "gray";
-            zel.style.backgroundColor = "green";
+        azurirajPrikaz: function () {
+          crvenoEl.classList.remove("crveno-aktivno");
+          zutoEl.classList.remove("zuto-aktivno");
+          zelenoEl.classList.remove("zeleno-aktivno");
+
+          if (this.trenutnoSvjetlo === "crveno") {
+            crvenoEl.classList.add("crveno-aktivno");
+          } else if (this.trenutnoSvjetlo === "crveno + zuto") {
+            crvenoEl.classList.add("crveno-aktivno");
+            zutoEl.classList.add("zuto-aktivno");
+          } else if (this.trenutnoSvjetlo === "zeleno") {
+            zelenoEl.classList.add("zeleno-aktivno");
+          } else if (this.trenutnoSvjetlo === "zuto") {
+            zutoEl.classList.add("zuto-aktivno");
           }
         },
-        iskljuci(timerID) {
-          crv.style.backgroundColor = "gray";
-          zut.style.backgroundColor = "gray";
-          zel.style.backgroundColor = "gray";
-        },
       };
-      ukljuc.addEventListener("click", function () {
-        semafor.ukljuci();
+
+      let timerId = null;
+      let radi = false;
+
+      function ciklusSemafora() {
+        if (!radi) return;
+
+        semafor.promijeniSvjetlo();
+        timerId = setTimeout(ciklusSemafora, 2000);
+      }
+
+      document.getElementById("btnPokreni").addEventListener("click", () => {
+        if (!radi) {
+          radi = true;
+          ciklusSemafora();
+        }
       });
-      iskljuc.addEventListener("click", function () {
-        semafor.iskljuci();
+
+      document.getElementById("btnZaustavi").addEventListener("click", () => {
+        radi = false;
+        clearTimeout(timerId);
       });
     </script>
   </body>
